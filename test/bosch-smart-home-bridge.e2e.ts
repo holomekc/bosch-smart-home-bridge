@@ -83,9 +83,7 @@ describe('BshbUtils', () => {
         })
       )
       .subscribe({
-        next: _ => {
-          // nothing as it seems
-        },
+        next: value => (response = value),
         error: error => {
           expect.fail(error, 'Expected that get status returns a result');
         },
