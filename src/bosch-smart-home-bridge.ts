@@ -85,7 +85,8 @@ export class BoschSmartHomeBridge {
       this.bshcClient.getRooms().subscribe({
         next: () => {
           this.logger.info(`Client with identifier: ${identifier} already paired. Using existing certificate`);
-          observer.next();
+          // already paired: emits without a response (existing behaviour, kept for compatibility)
+          observer.next(undefined as unknown as BshbResponse<undefined>);
           observer.complete();
         },
         error: testConnectionError => {
